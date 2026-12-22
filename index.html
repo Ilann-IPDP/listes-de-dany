@@ -142,7 +142,7 @@ function render(){
   if(!$('form.adder')){const f=document.createElement('form');f.className='adder';
     f.innerHTML='<div><textarea id="newTask" rows="1" placeholder="Ajouter une tâche…" autocomplete="off" enterkeyhint="enter" aria-label="Nouvelle tâche"></textarea><button class="go">Ajouter</button></div>';
     document.body.appendChild(f);$('#newTask').addEventListener('input',e=>grow(e.target));
-    f.addEventListener('submit',e=>{e.preventDefault();const i=$('#newTask'),v=i.value.trim();if(!v)return;
+    f.addEventListener('submit',e=>{e.preventDefault();const i=$('#newTask'),v=i.value.trim();if(!v){i.value='';grow(i);return}
       cur().tasks.unshift({id:uid(),text:v,done:false});i.value='';grow(i);save();render();i.focus();});}
 }
 
